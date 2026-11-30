@@ -200,17 +200,34 @@
 .o_cti_subgroup_code { display: inline-block; padding: .12rem .35rem; border-radius: .2rem; background: var(--cti-domain-soft); color: var(--cti-domain-accent); font-family: "SFMono-Regular", Consolas, monospace; font-size: .64rem; font-weight: 700; letter-spacing: .08em; }
 .o_cti_subgroup_card h3 { margin: .25rem 0 0; color: #26312c; font-size: .92rem; font-weight: 600; line-height: 1.35; }
 .o_cti_subgroup_open { flex: 0 0 auto; color: #9a8054; font-size: .72rem; }
+.o_cti_subcategory_page {
+    position: relative;
+    left: 50%;
+    width: 96vw;
+    max-width: 1760px;
+    margin-left: 0;
+    transform: translateX(-50%);
+}
 .o_cti_subcategory_workspace {
     display: grid;
-    min-height: 55vh;
-    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+    min-height: 620px;
+    grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+    transition: grid-template-columns .2s ease;
     overflow: hidden;
     border: 1px solid #dce6df;
     border-radius: .55rem;
     background: rgba(255, 255, 255, .94);
     box-shadow: 0 4px 18px rgba(31, 48, 40, .05);
 }
+.o_cti_subcategory_workspace.is-sidebar-collapsed { grid-template-columns: 4.1rem minmax(0, 1fr); }
 .o_cti_workspace_sidebar { padding: 1.1rem .65rem; border-right: 1px solid #183556; background: #173253; color: #e5edf7; }
+.o_cti_sidebar_toggle { display: flex; width: 100%; min-height: 2.6rem; align-items: center; justify-content: flex-end; margin: 0 0 .65rem; padding: .55rem .65rem; border: 1px solid rgba(190, 212, 235, .18); border-radius: .4rem; background: #1d3b60; color: #e4edf8; }
+.o_cti_sidebar_toggle:hover { background: #284b73; color: #fff; }
+.o_cti_sidebar_toggle:focus-visible { outline: 2px solid #69c9ef; outline-offset: 2px; }
+.o_cti_sidebar_toggle i { color: #4bc2ed; }
+.is-sidebar-collapsed .o_cti_workspace_sidebar { padding: .65rem .4rem; }
+.is-sidebar-collapsed .o_cti_workspace_sidebar > :not(.o_cti_sidebar_toggle) { display: none; }
+.is-sidebar-collapsed .o_cti_sidebar_toggle { justify-content: center; margin-bottom: 0; padding-inline: .35rem; }
 .o_cti_workspace_menu_title { margin: 0 .65rem .65rem; color: #a8bdd3; font-family: "SFMono-Regular", Consolas, monospace; font-size: .62rem; font-weight: 700; letter-spacing: .12em; }
 .o_cti_workspace_group_toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; padding: .8rem .65rem; border: 1px solid rgba(190, 212, 235, .12); border-radius: .45rem; background: #1d3b60; color: #e4edf8; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-align: left; }
 .o_cti_workspace_group_toggle > span { display: flex; align-items: center; gap: .65rem; }
@@ -224,17 +241,23 @@
 .o_cti_workspace_menu_item.active i { color: #314d70; }
 .o_cti_workspace_menu_item:focus-visible { outline: 2px solid #4a8776; outline-offset: 2px; }
 .o_cti_workspace_menu_item i { width: 1.1rem; text-align: center; }
-.o_cti_workspace_content { padding: clamp(1.25rem, 4vw, 2.5rem); }
-.o_cti_workspace_panel h2 { margin: 0; color: #263b33; font-size: 1.35rem; font-weight: 600; }
+.o_cti_workspace_content { padding: clamp(1.75rem, 5vw, 3.5rem); }
+.o_cti_workspace_panel h2 { margin: 0; color: #263b33; font-size: 1.65rem; font-weight: 600; }
 .o_cti_workspace_panel .o_cti_eyebrow { margin: 0 0 .45rem; color: #4c8375; font-family: "SFMono-Regular", Consolas, monospace; font-size: .63rem; font-weight: 700; letter-spacing: .1em; }
 .o_cti_workspace_description { margin: .45rem 0 1.5rem; color: #68776f; }
-.o_cti_phone_form { max-width: 34rem; }
-.o_cti_phone_form label { display: block; margin-bottom: .45rem; color: #35463e; font-size: .88rem; font-weight: 600; }
-.o_cti_phone_input_row { display: flex; gap: .65rem; }
-.o_cti_phone_input_row input { min-width: 0; flex: 1; padding: .7rem .8rem; border: 1px solid #ccd9d1; border-radius: .35rem; background: #fff; color: #263b33; }
+.o_cti_phone_form { width: 100%; max-width: 70rem; margin-top: 2rem; }
+.o_cti_phone_form label { display: block; margin-bottom: .65rem; color: #35463e; font-size: 1rem; font-weight: 600; }
+.o_cti_phone_input_row { display: flex; gap: .85rem; }
+.o_cti_phone_input_group { min-width: 0; flex: 1; }
+.o_cti_phone_input_group .input-group-text { min-height: 3.6rem; padding: .85rem 1rem; border-color: #ccd9d1; background: #f2f6f3; color: #263b33; font-size: 1.08rem; font-weight: 600; }
+.o_cti_phone_input_row input { min-width: 0; min-height: 3.6rem; flex: 1; padding: .85rem 1rem; border: 1px solid #ccd9d1; border-radius: .4rem; background: #fff; color: #263b33; font-size: 1.08rem; }
 .o_cti_phone_input_row input:focus { border-color: #4c8375; outline: 2px solid rgba(76, 131, 117, .18); }
-.o_cti_phone_input_row .btn { border-color: #39766b; background: #39766b; }
-.o_cti_form_notice { margin: .85rem 0 0; color: #64736d; font-size: .84rem; }
+.o_cti_phone_input_row .btn { min-width: 9rem; min-height: 3.6rem; padding: .75rem 1.25rem; border-color: #39766b; background: #39766b; font-size: 1rem; }
+.o_cti_phone_hint { margin: .65rem 0 0; color: #64736d; font-size: .84rem; }
+.o_cti_phone_ajax_feedback { margin: .85rem 0 0; color: #64736d; font-size: .9rem; }
+.o_cti_phone_form button:disabled { cursor: wait; opacity: .7; }
+.o_cti_phone_results h3 { margin: 0 0 .85rem; color: #263b33; font-size: 1.15rem; font-weight: 600; }
+.o_cti_phone_results .table { margin-bottom: 0; }
 @media (max-width: 767.98px) {
     .o_cti_intelligence_catalog { grid-template-columns: 1fr; }
     .o_cti_catalog_utility { align-items: flex-start; flex-direction: column; gap: .45rem; font-size: .59rem; }
@@ -246,7 +269,12 @@
     }
     .o_cti_member { padding-top: 1.5rem !important; }
     .o_cti_subcategory_workspace { grid-template-columns: 1fr; }
+    .o_cti_subcategory_workspace.is-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .o_cti_subcategory_page { left: auto; width: 100%; transform: none; }
+    .o_cti_subcategory_workspace { min-height: 55vh; max-height: none; }
     .o_cti_workspace_sidebar { display: block; border-right: 0; border-bottom: 1px solid #183556; }
+    .is-sidebar-collapsed .o_cti_workspace_sidebar { display: flex; justify-content: flex-end; padding: .55rem .75rem; }
+    .is-sidebar-collapsed .o_cti_sidebar_toggle { width: auto; min-width: 2.6rem; }
     .o_cti_workspace_menu_title { flex: none; }
     .o_cti_phone_input_row { align-items: stretch; flex-direction: column; }
 }

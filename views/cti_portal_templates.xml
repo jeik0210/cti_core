@@ -129,19 +129,24 @@
             <t t-set="page_name" t-value="'cti_intelligence_subcategory'"/>
             <main class="container py-4 o_cti_member o_cti_subcategory_page">
                 <section class="o_cti_subcategory_workspace" aria-label="Área de trabajo">
-                    <aside class="o_cti_workspace_sidebar" aria-label="Menú de consultas">
+                    <aside id="o_cti_workspace_sidebar" class="o_cti_workspace_sidebar" aria-label="Menú de consultas">
+                        <button type="button" class="o_cti_sidebar_toggle" data-cti-sidebar-toggle="1"
+                                aria-controls="o_cti_workspace_sidebar" aria-expanded="true"
+                                aria-label="Contraer menú" title="Contraer menú">
+                            <i class="fa fa-angle-double-left" aria-hidden="true"/>
+                        </button>
                         <button type="button" class="o_cti_workspace_group_toggle" data-cti-group-toggle="o_cti_analysis_menu" aria-controls="o_cti_analysis_menu" aria-expanded="true">
-                            <span><i class="fa fa-cubes" aria-hidden="true"/> ANÁLISIS</span>
+                            <span><i class="fa fa-cubes" aria-hidden="true"/> CONSULTAS</span>
                             <i class="fa fa-minus-square-o o_cti_workspace_group_indicator" aria-hidden="true"/>
                         </button>
                         <nav id="o_cti_analysis_menu" class="o_cti_workspace_tools" aria-label="Análisis">
                             <button type="button" class="o_cti_workspace_menu_item active"
                                     data-cti-panel="phone" aria-controls="o_cti_panel_phone" aria-expanded="true">
-                                <i class="fa fa-mobile" aria-hidden="true"/> Búsqueda por celular
+                                <i class="fa fa-mobile" aria-hidden="true"/> Búscar celular o fijo
                             </button>
                             <button type="button" class="o_cti_workspace_menu_item"
-                                    data-cti-panel="identity" aria-controls="o_cti_panel_identity" aria-expanded="false">
-                                <i class="fa fa-user-o" aria-hidden="true"/> Consulta de identidad
+                                    data-cti-panel="portability" aria-controls="o_cti_panel_portability" aria-expanded="false">
+                                <i class="fa fa-exchange" aria-hidden="true"/> Historial de portabilidad
                             </button>
                             <button type="button" class="o_cti_workspace_menu_item"
                                     data-cti-panel="records" aria-controls="o_cti_panel_records" aria-expanded="false">
@@ -178,22 +183,44 @@
                     </aside>
                     <div class="o_cti_workspace_content">
                         <section id="o_cti_panel_phone" class="o_cti_workspace_panel" data-cti-content="phone">
-                            <p class="o_cti_eyebrow">HERRAMIENTA DE CONSULTA</p>
-                            <h2>Búsqueda por celular</h2>
-                            <p class="o_cti_workspace_description">Ingresa el número que deseas consultar.</p>
-                            <form class="o_cti_phone_form" action="#" method="get">
-                                <label for="cti_phone_number">Número de celular</label>
+                            <h2>Búsqueda</h2>
+                            <form t-if="subcategory.code == 'PHONEINT'" class="o_cti_phone_form" action="/my/consultas/PHONEINT" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <label for="cti_phone_number">Número</label>
                                 <div class="o_cti_phone_input_row">
-                                    <input id="cti_phone_number" name="phone" type="tel" inputmode="tel"
-                                           autocomplete="tel" placeholder="Ej. 987 654 321" required="required"/>
+                                    <div class="input-group o_cti_phone_input_group">
+                                        <span class="input-group-text" aria-label="Prefijo internacional más">+</span>
+                                        <input id="cti_phone_number" name="phone" type="tel" inputmode="numeric"
+                                               class="form-control" pattern="[0-9]{7,15}" maxlength="15" autocomplete="tel-national"
+                                               placeholder="51978712011" t-att-value="phone" required="required"/>
+                                    </div>
                                     <button class="btn btn-primary" type="submit">Consultar</button>
+                                </div>
+                                <p class="o_cti_phone_hint">Ingresa el código de país y el número, solo con dígitos. Ejemplo: 51988709016 o si es fijo 51056557635 .</p>
+                                <p t-if="phone_error" class="alert alert-danger mt-3" role="alert" t-out="phone_error"/>
+                                <div t-if="phone_results" class="o_cti_phone_results mt-4">
+                                    <h3>Resultado:</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-striped align-middle">
+                                            <thead><tr><th scope="col">Dato</th><th scope="col">Resultado</th></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="phone_results" t-as="result">
+                                                    <th scope="row" t-out="result[0]"/>
+                                                    <td>
+                                                        <i t-if="result[0] == 'Válido'" t-attf-class="fa fa-circle #{'text-success' if result[1] == 'Sí' else 'text-danger'} me-2" aria-hidden="true"/>
+                                                        <span t-out="result[1]"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </form>
                         </section>
-                        <section id="o_cti_panel_identity" class="o_cti_workspace_panel" data-cti-content="identity" hidden="hidden">
+                        <section id="o_cti_panel_portability" class="o_cti_workspace_panel" data-cti-content="portability" hidden="hidden">
                             <p class="o_cti_eyebrow">PRÓXIMAMENTE</p>
-                            <h2>Consulta de identidad</h2>
-                            <p class="o_cti_workspace_description">Esta herramienta estará disponible próximamente.</p>
+                            <h2>Historial de portabilidad</h2>
+                            <p class="o_cti_workspace_description">Aquí se mostrarán las consultas de portabilidad realizadas.</p>
                         </section>
                         <section id="o_cti_panel_records" class="o_cti_workspace_panel" data-cti-content="records" hidden="hidden">
                             <p class="o_cti_eyebrow">PRÓXIMAMENTE</p>
